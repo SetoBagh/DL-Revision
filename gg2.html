@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Logic - Complete Revision & Practice</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #6c5ce7;
+  --primary-dark: #5a4bd1;
+  --secondary: #00cec9;
+  --accent: #fd79a8;
+  --bg: #0a0a1a;
+  --bg-card: #12122a;
+  --bg-sidebar: #0e0e22;
+  --text: #e0e0e0;
+  --text-dim: #8888aa;
+  --success: #00b894;
+  --error: #d63031;
+  --warning: #fdcb6e;
+  --border: #2a2a4a;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 300px;
+  min-width: 300px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  overflow-y: auto;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+
+.sidebar.collapsed {
+  transform: translateX(-300px);
+}
+
+.sidebar-header {
+  padding: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  text-align: center;
+}
+
+.sidebar-header h1 {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 5px;
+}
+
+.sidebar-header p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.progress-bar-container {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 3px;
+  transition: width 0.5s;
+  width: 0%;
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 5px;
+}
+
+.topic-list {
+  padding: 10px 0;
+}
+
+.topic-item {
+  padding: 10px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  font-size: 0.85rem;
+}
+
+.topic-item:hover {
+  background: rgba(108, 92, 231, 0.1);
+  border-left-color: var(--primary);
+}
+
+.topic-item.active {
+  background: rgba(108, 92, 231, 0.2);
+  border-left-color: var(--primary);
+  color: #fff;
+}
+
+.topic-item .status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.topic-item .status.read {
+  background: var(--success);
+}
+
+.topic-item .status.practiced {
+  background: var(--secondary);
+  box-shadow: 0 0 6px var(--secondary);
+}
+
+.topic-num {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  min-width: 22px;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 300px;
+  flex: 1;
+  min-height: 100vh;
+  transition: margin-left 0.3s;
+}
+
+.main-content.expanded {
+  margin-left: 0;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.tab-btn {
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.content-area {
+  padding: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Notes styling */
+.notes-section {
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.topic-title {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.topic-subtitle {
+  color: var(--text-dim);
+  margin-bottom: 25px;
+  font-size: 0.9rem;
+}
+
+.note-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.note-card h3 {
+  color: var(--secondary);
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.note-card p, .note-card li {
+  line-height: 1.7;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.note-card ul, .note-card ol {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.note-card li {
+  margin-bottom: 5px;
+}
+
+.truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 0.85rem;
+}
+
+.truth-table th {
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 15px;
+  text-align: center;
+}
+
+.truth-table td {
+  padding: 8px 15px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.truth-table tr:nth-child(even) {
+  background: rgba(108,92,231,0.05);
+}
+
+.formula {
+  background: rgba(108,92,231,0.15);
+  border: 1px solid rgba(108,92,231,0.3);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  margin: 10px 0;
+  font-size: 0.95rem;
+  color: var(--warning);
+}
+
+.key-point {
+  border-left: 3px solid var(--accent);
+  padding: 10px 15px;
+  margin: 10px 0;
+  background: rgba(253,121,168,0.08);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+}
+
+.diagram-box {
+  background: #0a0a18;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 15px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--secondary);
+}
+
+.mark-read-btn {
+  display: inline-block;
+  padding: 10px 25px;
+  background: var(--success);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 15px;
+  transition: all 0.2s;
+}
+
+.mark-read-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,184,148,0.3);
+}
+
+.mark-read-btn.done {
+  background: var(--text-dim);
+}
+
+/* Practice Section */
+.practice-section {
+  animation: fadeIn 0.3s;
+}
+
+.quiz-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.quiz-question {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.quiz-question strong {
+  color: var(--secondary);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option {
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quiz-option:hover {
+  border-color: var(--primary);
+  background: rgba(108,92,231,0.08);
+}
+
+.quiz-option.selected {
+  border-color: var(--primary);
+  background: rgba(108,92,231,0.15);
+}
+
+.quiz-option.correct {
+  border-color: var(--success);
+  background: rgba(0,184,148,0.15);
+  color: var(--success);
+}
+
+.quiz-option.wrong {
+  border-color: var(--error);
+  background: rgba(214,48,49,0.15);
+  color: var(--error);
+}
+
+.option-label {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.quiz-option.selected .option-label {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.quiz-option.correct .option-label {
+  border-color: var(--success);
+  background: var(--success);
+  color: #fff;
+}
+
+.quiz-option.wrong .option-label {
+  border-color: var(--error);
+  background: var(--error);
+  color: #fff;
+}
+
+.quiz-explanation {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  display: none;
+  line-height: 1.5;
+}
+
+.quiz-explanation.show {
+  display: block;
+}
+
+.quiz-explanation.correct {
+  background: rgba(0,184,148,0.1);
+  border: 1px solid rgba(0,184,148,0.2);
+  color: var(--success);
+}
+
+.quiz-explanation.wrong {
+  background: rgba(214,48,49,0.1);
+  border: 1px solid rgba(214,48,49,0.2);
+  color: #ff7675;
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.quiz-nav-btn {
+  padding: 10px 25px;
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.quiz-nav-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.quiz-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.submit-btn {
+  padding: 10px 30px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.submit-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+.score-display {
+  text-align: center;
+  padding: 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.score-circle.good {
+  border: 4px solid var(--success);
+  color: var(--success);
+}
+
+.score-circle.ok {
+  border: 4px solid var(--warning);
+  color: var(--warning);
+}
+
+.score-circle.bad {
+  border: 4px solid var(--error);
+  color: var(--error);
+}
+
+.quiz-counter {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* Welcome */
+.welcome-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.welcome-section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome-section p {
+  color: var(--text-dim);
+  margin-bottom: 30px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px 15px;
+}
+
+.stat-card .number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.stat-card .label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 5px;
+}
+
+.start-btn {
+  padding: 14px 40px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(108,92,231,0.4);
+}
+
+/* Dark mode toggle area */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-300px);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .hamburger {
+    display: block;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .content-area {
+    padding: 20px 15px;
+  }
+  .top-bar {
+    padding: 10px 15px;
+  }
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+
+.overlay.show {
+  display: block;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  margin-left: 5px;
+}
+.tag.important {
+  background: rgba(253,121,168,0.2);
+  color: var(--accent);
+}
+.tag.easy {
+  background: rgba(0,184,148,0.2);
+  color: var(--success);
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>🔌 Digital Logic</h1>
+    <p>Complete Revision Notes & Practice</p>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">0 / 25 topics completed</div>
+  </div>
+  <div class="topic-list" id="topicList"></div>
+</aside>
+
+<main class="main-content" id="mainContent">
+  <div class="top-bar">
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">☰</button>
+    <div class="tab-buttons" id="tabButtons">
+      <button class="tab-btn active" onclick="switchTab('notes')">📖 Notes</button>
+      <button class="tab-btn" onclick="switchTab('practice')">🎯 Practice</button>
+    </div>
+    <button class="theme-toggle" onclick="resetProgress()">🔄 Reset</button>
+  </div>
+  <div class="content-area" id="contentArea">
+    <!-- Content loaded dynamically -->
+  </div>
+</main>
+
+<script>
+// ==================== DATA ====================
+
+const topics = [
+  {
+    id: 0,
+    name: "Logic Gates",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What are Logic Gates?</h3>
+        <p>Logic gates are the fundamental building blocks of digital circuits. They perform basic logical operations on one or more binary inputs to produce a single binary output.</p>
+        <div class="key-point">Digital systems use only two voltage levels: HIGH (1) and LOW (0). Logic gates process these signals using Boolean algebra.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Basic Gates (AND, OR, NOT)</h3>
+        <p><strong>AND Gate:</strong> Output is 1 only when ALL inputs are 1.</p>
+        <div class="formula">Y = A · B (or A AND B)</div>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Y = A·B</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        <p><strong>OR Gate:</strong> Output is 1 when ANY input is 1.</p>
+        <div class="formula">Y = A + B (or A OR B)</div>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Y = A+B</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        <p><strong>NOT Gate (Inverter):</strong> Output is the complement of input.</p>
+        <div class="formula">Y = A' (or NOT A or Ā)</div>
+        <table class="truth-table">
+          <tr><th>A</th><th>Y = A'</th></tr>
+          <tr><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td></tr>
+        </table>
+      </div>
+      <div class="note-card">
+        <h3>📌 Universal Gates (NAND, NOR)</h3>
+        <p><strong>NAND Gate:</strong> NOT of AND. Output is 0 only when all inputs are 1.</p>
+        <div class="formula">Y = (A · B)' — NAND is a Universal Gate</div>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Y=(A·B)'</th></tr>
+          <tr><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </table>
+        <p><strong>NOR Gate:</strong> NOT of OR. Output is 1 only when all inputs are 0.</p>
+        <div class="formula">Y = (A + B)' — NOR is a Universal Gate</div>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Y=(A+B)'</th></tr>
+          <tr><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </table>
+        <div class="key-point">Universal gates can implement ANY Boolean function. Both NAND and NOR alone can realize AND, OR, NOT gates.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 XOR and XNOR Gates</h3>
+        <p><strong>XOR (Exclusive OR):</strong> Output is 1 when inputs are different.</p>
+        <div class="formula">Y = A ⊕ B = A'B + AB'</div>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Y=A⊕B</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td></tr>
+        </table>
+        <p><strong>XNOR (Exclusive NOR):</strong> Output is 1 when inputs are same.</p>
+        <div class="formula">Y = (A ⊕ B)' = AB + A'B'</div>
+        <div class="key-point">XOR is used extensively in adders, parity checkers, and comparators. XNOR acts as an equality detector.</div>
+      </div>
+    `,
+    questions: [
+      { q: "Which gate gives output 1 only when all inputs are 1?", options: ["OR", "AND", "NAND", "XOR"], answer: 1, explanation: "AND gate produces 1 only when ALL inputs are 1. For any 0 input, output is 0." },
+      { q: "NAND and NOR gates are called:", options: ["Basic gates", "Universal gates", "Special gates", "Derived gates"], answer: 1, explanation: "NAND and NOR are universal gates because any Boolean function can be implemented using only NAND gates or only NOR gates." },
+      { q: "XOR gate output is 1 when:", options: ["Both inputs are 1", "Both inputs are 0", "Inputs are different", "Inputs are same"], answer: 2, explanation: "XOR (Exclusive OR) gives output 1 when the inputs are different (one is 0 and other is 1)." },
+      { q: "What is the output of NOT gate when input is 0?", options: ["0", "1", "Undefined", "High impedance"], answer: 1, explanation: "NOT gate (inverter) gives the complement. NOT 0 = 1." },
+      { q: "Which gate is the complement of OR?", options: ["NAND", "NOR", "XOR", "XNOR"], answer: 1, explanation: "NOR gate is NOT-OR. It gives the complement of OR gate output." }
+    ]
+  },
+  {
+    id: 1,
+    name: "Sum of Products (SOP)",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is SOP?</h3>
+        <p>SOP (Sum of Products) is a standard form of Boolean expression where the function is expressed as an OR (sum) of AND (product) terms. Each AND term is called a <strong>minterm</strong>.</p>
+        <div class="formula">F = A'BC + AB'C + ABC' + ABC</div>
+        <div class="key-point">Each product term (minterm) contains ALL variables of the function, either in complemented or uncomplemented form.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 How to Derive SOP from Truth Table</h3>
+        <ol>
+          <li>Look at all rows where the output is <strong>1</strong></li>
+          <li>For each such row, write the AND (product) term:
+            <ul>
+              <li>Variable = 1 → write it as is (e.g., A)</li>
+              <li>Variable = 0 → write its complement (e.g., A')</li>
+            </ul>
+          </li>
+          <li>OR all the product terms together</li>
+        </ol>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>C</th><th>F</th><th>Minterm</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>A'B'C (m₁)</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>-</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>A'BC (m₃)</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>AB'C (m₅)</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>-</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>ABC (m₇)</td></tr>
+        </table>
+        <div class="formula">F = A'B'C + A'BC + AB'C + ABC = Σm(1,3,5,7)</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Canonical vs Standard SOP</h3>
+        <ul>
+          <li><strong>Canonical SOP:</strong> Each term contains ALL variables → called minterms. E.g., A'BC + ABC</li>
+          <li><strong>Standard SOP:</strong> Simplified form where terms may not contain all variables. E.g., BC + AC</li>
+        </ul>
+        <div class="key-point">Sigma (Σ) notation is used for canonical SOP: F(A,B,C) = Σm(1,3,5,7)</div>
+      </div>
+    `,
+    questions: [
+      { q: "In SOP form, individual terms are connected by:", options: ["AND", "OR", "XOR", "NAND"], answer: 1, explanation: "SOP = Sum of Products. The 'Sum' means OR operation connecting the product (AND) terms." },
+      { q: "Minterms are identified from truth table rows where output is:", options: ["0", "1", "Don't care", "Any value"], answer: 1, explanation: "Minterms correspond to rows where the output function equals 1." },
+      { q: "In the minterm for input A=0, B=1, C=1, A is written as:", options: ["A", "A'", "1", "0"], answer: 1, explanation: "When a variable is 0 in the minterm, it appears in complemented form (A')." },
+      { q: "Canonical SOP means:", options: ["Simplified expression", "Each term has all variables", "Expression with OR only", "Minimum terms"], answer: 1, explanation: "In canonical SOP, every product term (minterm) contains all the variables of the function." },
+      { q: "Σm(0,2,4) for 3 variables A,B,C equals:", options: ["A'B'C'+A'BC'+AB'C'", "A'B'C+A'BC+AB'C", "ABC+AB'C+A'BC", "None"], answer: 0, explanation: "m0=A'B'C'(000), m2=A'BC'(010), m4=AB'C'(100). So Σm(0,2,4) = A'B'C' + A'BC' + AB'C'." }
+    ]
+  },
+  {
+    id: 2,
+    name: "Product of Sums (POS)",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is POS?</h3>
+        <p>POS (Product of Sums) is a Boolean expression form where the function is expressed as an AND (product) of OR (sum) terms. Each OR term is called a <strong>maxterm</strong>.</p>
+        <div class="formula">F = (A+B+C) · (A+B'+C) · (A'+B+C')</div>
+        <div class="key-point">POS is the dual of SOP. Where SOP uses minterms (output=1 rows), POS uses maxterms (output=0 rows).</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 How to Derive POS from Truth Table</h3>
+        <ol>
+          <li>Look at all rows where the output is <strong>0</strong></li>
+          <li>For each such row, write the OR (sum) term:
+            <ul>
+              <li>Variable = 0 → write it as is (e.g., A)</li>
+              <li>Variable = 1 → write its complement (e.g., A')</li>
+            </ul>
+          </li>
+          <li>AND all the sum terms together</li>
+        </ol>
+        <div class="key-point">⚠️ Notice: In POS, variable complementation is OPPOSITE to SOP. If variable=1, we complement it; if variable=0, we keep it as is.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Maxterm Notation</h3>
+        <div class="formula">F(A,B,C) = ΠM(0,2,4,6) — Pi notation for POS</div>
+        <ul>
+          <li>M₀ (000) = A+B+C</li>
+          <li>M₁ (001) = A+B+C'</li>
+          <li>M₂ (010) = A+B'+C</li>
+          <li>M₃ (011) = A+B'+C'</li>
+          <li>M₄ (100) = A'+B+C</li>
+          <li>And so on...</li>
+        </ul>
+        <div class="key-point">Relationship: If SOP = Σm(1,3,5,7) then POS = ΠM(0,2,4,6) — they are complements!</div>
+      </div>
+    `,
+    questions: [
+      { q: "In POS form, individual sum terms are connected by:", options: ["OR", "AND", "XOR", "NOR"], answer: 1, explanation: "POS = Product of Sums. 'Product' means AND operation connecting the sum (OR) terms." },
+      { q: "Maxterms are identified from truth table rows where output is:", options: ["1", "0", "Don't care", "Both 0 and 1"], answer: 1, explanation: "Maxterms correspond to rows where the output function equals 0." },
+      { q: "In POS, when a variable value is 1, it is written as:", options: ["As is", "Complemented", "Ignored", "Doubled"], answer: 1, explanation: "In POS maxterms, variable=1 is complemented and variable=0 is kept as is (opposite of SOP)." },
+      { q: "If SOP is Σm(1,4,7) for 3 variables, POS is:", options: ["ΠM(1,4,7)", "ΠM(0,2,3,5,6)", "Σm(0,2,3,5,6)", "Cannot determine"], answer: 1, explanation: "POS maxterm indices = all indices NOT in SOP. For 3 variables (0-7), remaining = {0,2,3,5,6}." },
+      { q: "The notation ΠM represents:", options: ["Sum of Products", "Product of Sums", "Sum of Sums", "Product of Products"], answer: 1, explanation: "ΠM (Pi of Maxterms) is the standard notation for Product of Sums canonical form." }
+    ]
+  },
+  {
+    id: 3,
+    name: "Karnaugh Map (K-Map)",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is K-Map?</h3>
+        <p>Karnaugh Map is a graphical method for simplifying Boolean expressions. It uses a grid arrangement where adjacent cells differ by only one variable (Gray code ordering).</p>
+        <div class="key-point">K-Map provides a visual way to find the minimum SOP or POS expression by grouping adjacent 1s or 0s.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 K-Map Sizes</h3>
+        <ul>
+          <li><strong>2-variable K-Map:</strong> 2×2 = 4 cells</li>
+          <li><strong>3-variable K-Map:</strong> 2×4 = 8 cells</li>
+          <li><strong>4-variable K-Map:</strong> 4×4 = 16 cells</li>
+        </ul>
+        <div class="diagram-box">3-Variable K-Map layout:
+        BC
+  AB\\  00  01  11  10
+   0 | m0 | m1 | m3 | m2 |
+   1 | m4 | m5 | m7 | m6 |
+
+4-Variable K-Map layout:
+         CD
+  AB\\  00  01  11  10
+  00 | m0 | m1 | m3 | m2 |
+  01 | m4 | m5 | m7 | m6 |
+  11 |m12 |m13 |m15 |m14 |
+  10 | m8 | m9 |m11 |m10 |</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Grouping Rules</h3>
+        <ol>
+          <li>Groups must contain 1, 2, 4, 8, or 16 cells (powers of 2)</li>
+          <li>Groups must be <strong>rectangular</strong> (squares or rectangles)</li>
+          <li>Groups can <strong>wrap around</strong> edges (top-bottom, left-right)</li>
+          <li>Each group should be as <strong>large as possible</strong></li>
+          <li>Every 1 must be covered by at least one group</li>
+          <li>Overlapping groups are allowed</li>
+          <li>Don't care (X) conditions can be treated as 1 or 0 as convenient</li>
+        </ol>
+      </div>
+      <div class="note-card">
+        <h3>📌 Reading the Simplified Expression</h3>
+        <ul>
+          <li>For each group, identify variables that remain <strong>constant</strong></li>
+          <li>Variable always 1 → write as is; Variable always 0 → write complemented</li>
+          <li>Variable that changes (both 0 and 1 in group) → eliminated</li>
+          <li>OR all group terms together for SOP result</li>
+        </ul>
+        <div class="key-point">A group of 2 eliminates 1 variable, group of 4 eliminates 2, group of 8 eliminates 3 variables.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 POS from K-Map</h3>
+        <p>To get POS: group the 0s instead of 1s, then complement each group's expression, or directly write sum terms.</p>
+      </div>
+    `,
+    questions: [
+      { q: "How many cells does a 4-variable K-Map have?", options: ["4", "8", "16", "32"], answer: 2, explanation: "4 variables → 2⁴ = 16 possible combinations = 16 cells." },
+      { q: "Adjacent cells in K-Map differ by:", options: ["Two variables", "One variable", "All variables", "No variables"], answer: 1, explanation: "K-Map uses Gray code ordering so adjacent cells differ in exactly one variable." },
+      { q: "A group of 4 cells in K-Map eliminates how many variables?", options: ["1", "2", "3", "4"], answer: 1, explanation: "Group of 2→eliminates 1, group of 4→eliminates 2, group of 8→eliminates 3 variables." },
+      { q: "Valid group sizes in K-Map are:", options: ["Any number", "Powers of 2", "Even numbers", "Odd numbers"], answer: 1, explanation: "Groups must be powers of 2: 1, 2, 4, 8, 16 cells." },
+      { q: "Can K-Map groups wrap around edges?", options: ["No", "Yes", "Only horizontally", "Only for 4-variable"], answer: 1, explanation: "K-Map groups can wrap around all edges — top-bottom and left-right." }
+    ]
+  },
+  {
+    id: 4,
+    name: "Number System Conversion",
+    notes: `
+      <div class="note-card">
+        <h3>📌 Number Systems</h3>
+        <ul>
+          <li><strong>Binary (Base 2):</strong> Digits 0, 1. E.g., 1010₂</li>
+          <li><strong>Octal (Base 8):</strong> Digits 0-7. E.g., 17₈</li>
+          <li><strong>Decimal (Base 10):</strong> Digits 0-9. E.g., 15₁₀</li>
+          <li><strong>Hexadecimal (Base 16):</strong> Digits 0-9, A-F. E.g., F₁₆</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>📌 Decimal to Binary</h3>
+        <p>Repeatedly divide by 2, note remainders bottom-to-top.</p>
+        <div class="diagram-box">Example: 13₁₀ to Binary
+13 ÷ 2 = 6  remainder 1  ↑
+ 6 ÷ 2 = 3  remainder 0  |
+ 3 ÷ 2 = 1  remainder 1  |  Read upward
+ 1 ÷ 2 = 0  remainder 1  |
+Answer: 1101₂</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Binary to Decimal</h3>
+        <p>Multiply each bit by its positional weight (power of 2) and sum.</p>
+        <div class="formula">1101₂ = 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8+4+0+1 = 13₁₀</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Binary ↔ Octal</h3>
+        <p>Group binary digits in sets of <strong>3</strong> (from right).</p>
+        <div class="formula">110 101₂ = 6 5₈ → 65₈</div>
+        <div class="formula">Octal to Binary: 7 3₈ = 111 011₂</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Binary ↔ Hexadecimal</h3>
+        <p>Group binary digits in sets of <strong>4</strong> (from right).</p>
+        <div class="formula">1010 1111₂ = A F₁₆ → AF₁₆</div>
+        <div class="formula">Hex to Binary: 2F₁₆ = 0010 1111₂</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Quick Reference</h3>
+        <table class="truth-table">
+          <tr><th>Decimal</th><th>Binary</th><th>Octal</th><th>Hex</th></tr>
+          <tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr>
+          <tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr>
+          <tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+          <tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+        </table>
+        <div class="key-point">1's complement: Flip all bits. 2's complement: 1's complement + 1. Used for representing negative numbers.</div>
+      </div>
+    `,
+    questions: [
+      { q: "Binary number 1011 in decimal is:", options: ["9", "10", "11", "13"], answer: 2, explanation: "1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 8+0+2+1 = 11₁₀" },
+      { q: "Decimal 25 in binary is:", options: ["11001", "10101", "11010", "10011"], answer: 0, explanation: "25÷2=12r1, 12÷2=6r0, 6÷2=3r0, 3÷2=1r1, 1÷2=0r1 → 11001₂" },
+      { q: "For binary to octal conversion, bits are grouped in:", options: ["2", "3", "4", "8"], answer: 1, explanation: "Octal is base 8 = 2³, so binary digits are grouped in sets of 3." },
+      { q: "Hexadecimal 'A' equals decimal:", options: ["10", "11", "12", "15"], answer: 0, explanation: "In hexadecimal: A=10, B=11, C=12, D=13, E=14, F=15." },
+      { q: "2's complement of 0110 is:", options: ["1001", "1010", "1011", "0110"], answer: 1, explanation: "1's complement of 0110 = 1001. Add 1: 1001+1 = 1010." }
+    ]
+  },
+  {
+    id: 5,
+    name: "Half Adder",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Half Adder?</h3>
+        <p>A Half Adder adds two single-bit binary numbers and produces a <strong>Sum</strong> and a <strong>Carry</strong> output. It cannot handle carry input from a previous stage.</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 Truth Table</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        </table>
+        <div class="formula">Sum = A ⊕ B (XOR gate)</div>
+        <div class="formula">Carry = A · B (AND gate)</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Circuit</h3>
+        <div class="diagram-box">A ──┬──[XOR]──► Sum
+     │
+B ──┼──[XOR]
+     │
+     └──[AND]──► Carry</div>
+        <div class="key-point">Half Adder uses: 1 XOR gate + 1 AND gate. Limitation: No carry input (Cin), so cannot be cascaded directly for multi-bit addition.</div>
+      </div>
+    `,
+    questions: [
+      { q: "Half Adder has how many inputs?", options: ["1", "2", "3", "4"], answer: 1, explanation: "Half Adder has 2 inputs (A and B) and 2 outputs (Sum and Carry)." },
+      { q: "Sum output of Half Adder is:", options: ["A AND B", "A OR B", "A XOR B", "A NAND B"], answer: 2, explanation: "Sum = A ⊕ B (XOR operation)." },
+      { q: "Carry output of Half Adder is:", options: ["A XOR B", "A OR B", "A AND B", "A NOR B"], answer: 2, explanation: "Carry = A · B (AND operation). Carry is 1 only when both inputs are 1." },
+      { q: "Why is it called 'Half' Adder?", options: ["It adds half bits", "No carry input", "Only one output", "Uses half the gates"], answer: 1, explanation: "It's called 'Half' because it doesn't accept a carry input from a previous stage." }
+    ]
+  },
+  {
+    id: 6,
+    name: "Half Subtractor",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Half Subtractor?</h3>
+        <p>A Half Subtractor subtracts one single-bit number from another and produces a <strong>Difference</strong> and a <strong>Borrow</strong> output.</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 Truth Table</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Difference</th><th>Borrow</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+        </table>
+        <div class="formula">Difference = A ⊕ B (XOR gate)</div>
+        <div class="formula">Borrow = A' · B (A complement AND B)</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Key Points</h3>
+        <ul>
+          <li>Borrow is 1 only when A=0 and B=1 (subtracting larger from smaller)</li>
+          <li>Uses: 1 XOR gate, 1 AND gate, 1 NOT gate</li>
+          <li>Cannot handle borrow from previous stage (hence "Half")</li>
+        </ul>
+        <div class="key-point">Difference formula is same as Sum in Half Adder (XOR). Only the borrow/carry logic differs.</div>
+      </div>
+    `,
+    questions: [
+      { q: "Borrow output of Half Subtractor is:", options: ["A·B", "A'·B", "A·B'", "A⊕B"], answer: 1, explanation: "Borrow = A'·B. Borrow occurs when B>A, i.e., A=0 and B=1." },
+      { q: "Difference output of Half Subtractor is:", options: ["A AND B", "A OR B", "A XOR B", "A NAND B"], answer: 2, explanation: "Difference = A ⊕ B (same as Sum in Half Adder)." },
+      { q: "When A=0, B=1, the borrow is:", options: ["0", "1", "Undefined", "Don't care"], answer: 1, explanation: "A=0, B=1: We need to borrow. Borrow = A'·B = 1·1 = 1." },
+      { q: "Half Subtractor cannot handle:", options: ["Two inputs", "Borrow input", "Difference output", "Single bit"], answer: 1, explanation: "Half Subtractor has no borrow input — it can't accept borrow from a previous stage." }
+    ]
+  },
+  {
+    id: 7,
+    name: "Full Adder",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Full Adder?</h3>
+        <p>A Full Adder adds three single-bit numbers: A, B, and Carry-in (Cin). It produces a <strong>Sum</strong> and <strong>Carry-out (Cout)</strong>.</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 Truth Table</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Cin</th><th>Sum</th><th>Cout</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        <div class="formula">Sum = A ⊕ B ⊕ Cin</div>
+        <div class="formula">Cout = AB + BCin + ACin (Majority function)</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Implementation</h3>
+        <p>Full Adder = 2 Half Adders + 1 OR gate</p>
+        <div class="diagram-box">Half Adder 1: A⊕B = P, A·B = G1
+Half Adder 2: P⊕Cin = Sum, P·Cin = G2
+Cout = G1 + G2 = AB + (A⊕B)·Cin</div>
+        <div class="key-point">Full Adders can be cascaded (Cout of one → Cin of next) to create Ripple Carry Adders for multi-bit addition.</div>
+      </div>
+    `,
+    questions: [
+      { q: "Full Adder has how many inputs?", options: ["1", "2", "3", "4"], answer: 2, explanation: "Full Adder has 3 inputs: A, B, and Carry-in (Cin)." },
+      { q: "Sum output of Full Adder is:", options: ["A⊕B", "A·B+Cin", "A⊕B⊕Cin", "A+B+Cin"], answer: 2, explanation: "Sum = A ⊕ B ⊕ Cin (3-input XOR)." },
+      { q: "A Full Adder can be built using:", options: ["1 Half Adder", "2 Half Adders + 1 OR gate", "3 Half Adders", "2 AND gates"], answer: 1, explanation: "Full Adder = 2 Half Adders + 1 OR gate for combining carry outputs." },
+      { q: "When A=1, B=1, Cin=1, Sum and Cout are:", options: ["Sum=0, Cout=1", "Sum=1, Cout=1", "Sum=1, Cout=0", "Sum=0, Cout=0"], answer: 1, explanation: "1+1+1 = 11₂ (binary 3). So Sum=1 and Cout=1." },
+      { q: "Carry out expression for Full Adder is:", options: ["A⊕B⊕Cin", "AB+BCin+ACin", "A+B+Cin", "(A⊕B)·Cin"], answer: 1, explanation: "Cout = AB + BCin + ACin. This is the majority function — output is 1 when majority of inputs are 1." }
+    ]
+  },
+  {
+    id: 8,
+    name: "Full Subtractor",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Full Subtractor?</h3>
+        <p>A Full Subtractor subtracts two bits along with a borrow input (Bin). It produces a <strong>Difference</strong> and <strong>Borrow-out (Bout)</strong>.</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 Truth Table</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>Bin</th><th>Diff</th><th>Bout</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        <div class="formula">Difference = A ⊕ B ⊕ Bin</div>
+        <div class="formula">Bout = A'B + A'Bin + BBin = A'(B+Bin) + BBin</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Key Points</h3>
+        <ul>
+          <li>Full Subtractor = 2 Half Subtractors + 1 OR gate</li>
+          <li>Difference formula is identical to Full Adder's Sum</li>
+          <li>Bout occurs when we need to borrow from the next higher bit</li>
+          <li>Can be cascaded for multi-bit subtraction</li>
+        </ul>
+        <div class="key-point">Bout = A'B + Bin(A⊕B)' — Alternatively written using two half subtractors.</div>
+      </div>
+    `,
+    questions: [
+      { q: "Full Subtractor has how many inputs?", options: ["2", "3", "4", "1"], answer: 1, explanation: "Full Subtractor has 3 inputs: A, B, and Borrow-in (Bin)." },
+      { q: "Difference of Full Subtractor is:", options: ["A⊕B", "A·B⊕Bin", "A⊕B⊕Bin", "A+B+Bin"], answer: 2, explanation: "Difference = A ⊕ B ⊕ Bin (same structure as Full Adder Sum)." },
+      { q: "Full Subtractor can be built from:", options: ["2 Full Adders", "2 Half Subtractors + OR gate", "1 Half Subtractor + AND", "3 XOR gates only"], answer: 1, explanation: "Full Subtractor = 2 Half Subtractors + 1 OR gate (similar structure to Full Adder)." },
+      { q: "When A=0, B=1, Bin=1, Bout is:", options: ["0", "1", "Undefined", "Don't care"], answer: 1, explanation: "0-1-1 needs borrow. Bout = A'B + A'Bin + BBin = 1·1 + 1·1 + 1·1 = 1." }
+    ]
+  },
+  {
+    id: 9,
+    name: "Multiplexers (MUX)",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Multiplexer?</h3>
+        <p>A Multiplexer (MUX) is a combinational circuit that selects one of <strong>2ⁿ</strong> input lines and directs it to a single output line using <strong>n</strong> select lines.</p>
+        <div class="formula">2:1 MUX, 4:1 MUX, 8:1 MUX, 16:1 MUX</div>
+        <div class="key-point">MUX is also called a "Data Selector." It acts like a digitally controlled switch.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 2:1 MUX</h3>
+        <table class="truth-table">
+          <tr><th>S</th><th>Output Y</th></tr>
+          <tr><td>0</td><td>I₀</td></tr>
+          <tr><td>1</td><td>I₁</td></tr>
+        </table>
+        <div class="formula">Y = S'·I₀ + S·I₁</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 4:1 MUX</h3>
+        <table class="truth-table">
+          <tr><th>S₁</th><th>S₀</th><th>Output Y</th></tr>
+          <tr><td>0</td><td>0</td><td>I₀</td></tr>
+          <tr><td>0</td><td>1</td><td>I₁</td></tr>
+          <tr><td>1</td><td>0</td><td>I₂</td></tr>
+          <tr><td>1</td><td>1</td><td>I₃</td></tr>
+        </table>
+        <div class="formula">Y = S₁'S₀'·I₀ + S₁'S₀·I₁ + S₁S₀'·I₂ + S₁S₀·I₃</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Implementing Boolean Functions using MUX</h3>
+        <p>Any n-variable Boolean function can be implemented using a <strong>2ⁿ:1 MUX</strong> or a <strong>2ⁿ⁻¹:1 MUX</strong> (with one variable applied to inputs).</p>
+        <div class="key-point">For 2ⁿ⁻¹:1 MUX method: Use (n-1) variables as select lines. Connect 0, 1, last variable, or its complement to data inputs based on truth table.</div>
+      </div>
+    `,
+    questions: [
+      { q: "A 8:1 MUX has how many select lines?", options: ["2", "3", "4", "8"], answer: 1, explanation: "8 = 2³, so 3 select lines are needed for an 8:1 MUX." },
+      { q: "MUX is also called:", options: ["Data distributor", "Data selector", "Encoder", "Decoder"], answer: 1, explanation: "MUX selects one input from many, hence called Data Selector." },
+      { q: "A 4:1 MUX has:", options: ["4 inputs, 2 select, 1 output", "2 inputs, 4 select, 1 output", "4 inputs, 1 select, 2 outputs", "2 inputs, 2 select, 4 outputs"], answer: 0, explanation: "4:1 MUX: 4 data inputs, 2 select lines (2²=4), 1 output." },
+      { q: "To implement a 3-variable Boolean function directly, minimum MUX size needed:", options: ["2:1", "4:1", "8:1", "16:1"], answer: 2, explanation: "3 variables → 2³ = 8:1 MUX directly. (Can use 4:1 with variable at inputs)" },
+      { q: "For 2:1 MUX with S=0, output is:", options: ["I₁", "I₀", "0", "1"], answer: 1, explanation: "When select S=0, the MUX passes input I₀ to the output." }
+    ]
+  },
+  {
+    id: 10,
+    name: "Demultiplexers (DEMUX)",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Demultiplexer?</h3>
+        <p>A Demultiplexer (DEMUX) takes a <strong>single input</strong> and routes it to one of <strong>2ⁿ output</strong> lines using <strong>n</strong> select lines. It's the reverse of a MUX.</p>
+        <div class="key-point">DEMUX is also called a "Data Distributor." It distributes one input to many outputs.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 1:4 DEMUX</h3>
+        <table class="truth-table">
+          <tr><th>S₁</th><th>S₀</th><th>Y₀</th><th>Y₁</th><th>Y₂</th><th>Y₃</th></tr>
+          <tr><td>0</td><td>0</td><td>D</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>D</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>D</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>D</td></tr>
+        </table>
+        <div class="formula">Y₀ = S₁'S₀'·D, Y₁ = S₁'S₀·D, Y₂ = S₁S₀'·D, Y₃ = S₁S₀·D</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 DEMUX as Decoder</h3>
+        <p>If the data input D is always 1, DEMUX acts exactly as a <strong>decoder</strong>.</p>
+        <div class="key-point">A decoder with an enable input is essentially a demultiplexer. The enable acts as the data input.</div>
+      </div>
+    `,
+    questions: [
+      { q: "DEMUX is also called:", options: ["Data selector", "Data distributor", "Encoder", "Multiplexer"], answer: 1, explanation: "DEMUX distributes single input data to one of many outputs → Data Distributor." },
+      { q: "1:8 DEMUX has how many select lines?", options: ["1", "2", "3", "8"], answer: 2, explanation: "8 outputs = 2³, so 3 select lines." },
+      { q: "DEMUX with D=1 acts as:", options: ["Encoder", "Multiplexer", "Decoder", "Comparator"], answer: 2, explanation: "When data input is permanently 1, DEMUX behaves as a decoder." },
+      { q: "In a 1:4 DEMUX with S₁=1, S₀=0, the input goes to:", options: ["Y₀", "Y₁", "Y₂", "Y₃"], answer: 2, explanation: "S₁S₀ = 10 = 2 in decimal, so input is routed to Y₂." }
+    ]
+  },
+  {
+    id: 11,
+    name: "Encoders",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is an Encoder?</h3>
+        <p>An Encoder converts <strong>2ⁿ input lines</strong> into <strong>n output lines</strong> (binary code). It is the reverse of a decoder.</p>
+        <div class="key-point">At any time, only ONE input line should be active (HIGH) in a simple encoder. If multiple inputs are active, the output is ambiguous.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 4:2 Encoder</h3>
+        <table class="truth-table">
+          <tr><th>D₃</th><th>D₂</th><th>D₁</th><th>D₀</th><th>Y₁</th><th>Y₀</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        </table>
+        <div class="formula">Y₁ = D₂ + D₃, Y₀ = D₁ + D₃</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 8:3 Encoder (Octal to Binary)</h3>
+        <p>8 input lines → 3 output lines (binary code).</p>
+        <div class="formula">Y₂ = D₄+D₅+D₆+D₇</div>
+        <div class="formula">Y₁ = D₂+D₃+D₆+D₇</div>
+        <div class="formula">Y₀ = D₁+D₃+D₅+D₇</div>
+        <div class="key-point">Limitation of simple encoder: If no input is active or multiple inputs active, output is incorrect. This is solved by Priority Encoder.</div>
+      </div>
+    `,
+    questions: [
+      { q: "An 8:3 encoder has:", options: ["8 outputs, 3 inputs", "8 inputs, 3 outputs", "3 inputs, 8 outputs", "3 inputs, 3 outputs"], answer: 1, explanation: "8:3 encoder converts 8 input lines to 3-bit binary output." },
+      { q: "Encoder is the reverse of:", options: ["Multiplexer", "Demultiplexer", "Decoder", "Comparator"], answer: 2, explanation: "Encoder (2ⁿ→n) is the reverse of Decoder (n→2ⁿ)." },
+      { q: "In a simple encoder, how many inputs should be active at a time?", options: ["All", "None", "Exactly one", "At least two"], answer: 2, explanation: "Simple encoders assume exactly one input is active. Multiple active inputs cause ambiguity." },
+      { q: "A 4:2 encoder produces output 10 when which input is active?", options: ["D₀", "D₁", "D₂", "D₃"], answer: 2, explanation: "D₂ active → output is binary 10 (which is 2 in decimal)." }
+    ]
+  },
+  {
+    id: 12,
+    name: "Priority Encoder",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Priority Encoder?</h3>
+        <p>A Priority Encoder is an encoder that handles the case when <strong>multiple inputs are active simultaneously</strong>. It assigns priority (usually highest-numbered input has highest priority) and encodes the highest-priority active input.</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 4:2 Priority Encoder Truth Table</h3>
+        <table class="truth-table">
+          <tr><th>D₃</th><th>D₂</th><th>D₁</th><th>D₀</th><th>Y₁</th><th>Y₀</th><th>V</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>X</td><td>X</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>X</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>X</td><td>X</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>X</td><td>X</td><td>X</td><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        <p><strong>V</strong> = Valid bit (1 when at least one input is active)</p>
+        <div class="key-point">X = Don't care. Higher priority input overrides lower ones. D₃ has highest priority.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Applications</h3>
+        <ul>
+          <li>Interrupt handling in processors</li>
+          <li>Resource allocation in digital systems</li>
+          <li>Keyboard encoding</li>
+        </ul>
+      </div>
+    `,
+    questions: [
+      { q: "Priority encoder solves the problem of:", options: ["No active inputs", "Multiple active inputs", "Too many outputs", "Slow speed"], answer: 1, explanation: "Priority encoder handles multiple simultaneously active inputs by encoding the highest-priority one." },
+      { q: "In a 4:2 priority encoder, which input typically has highest priority?", options: ["D₀", "D₁", "D₂", "D₃"], answer: 3, explanation: "Conventionally, the highest-numbered input (D₃) has the highest priority." },
+      { q: "The Valid (V) output in priority encoder is:", options: ["Always 1", "1 when any input is active", "1 when all inputs active", "Always 0"], answer: 1, explanation: "V=1 indicates at least one input is active. V=0 means no input is active." },
+      { q: "If D₃=0, D₂=1, D₁=1, D₀=1, priority encoder output is:", options: ["00", "01", "10", "11"], answer: 2, explanation: "D₂ is the highest priority active input → output = 10 (binary for 2)." }
+    ]
+  },
+  {
+    id: 13,
+    name: "Decoders",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Decoder?</h3>
+        <p>A Decoder converts <strong>n input lines</strong> into <strong>2ⁿ output lines</strong>. For each input combination, exactly ONE output is active.</p>
+        <div class="key-point">A decoder is a minterm generator — each output corresponds to one minterm of the input variables.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 2:4 Decoder Truth Table</h3>
+        <table class="truth-table">
+          <tr><th>A₁</th><th>A₀</th><th>D₀</th><th>D₁</th><th>D₂</th><th>D₃</th></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+        </table>
+        <div class="formula">D₀=A₁'A₀', D₁=A₁'A₀, D₂=A₁A₀', D₃=A₁A₀</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Implementing Boolean Functions with Decoders</h3>
+        <p>Any Boolean function can be implemented using a decoder + OR gates.</p>
+        <div class="formula">F(A,B,C) = Σm(1,3,5,7) → Use 3:8 decoder, OR outputs m₁,m₃,m₅,m₇</div>
+        <div class="key-point">Decoder with enable input can be used as a DEMUX. Multiple decoders can be combined to create larger decoders (e.g., two 3:8 decoders → one 4:16 decoder).</div>
+      </div>
+    `,
+    questions: [
+      { q: "A 3:8 decoder has:", options: ["3 outputs, 8 inputs", "3 inputs, 8 outputs", "8 inputs, 8 outputs", "3 inputs, 3 outputs"], answer: 1, explanation: "3:8 decoder: 3 input lines, 2³=8 output lines." },
+      { q: "In a decoder, at any time how many outputs are active?", options: ["All", "None", "Exactly one", "At least two"], answer: 2, explanation: "For any input combination, exactly one output line is HIGH (active)." },
+      { q: "Decoder is also called:", options: ["Minterm generator", "Maxterm generator", "Data selector", "Complement generator"], answer: 0, explanation: "Each output of a decoder represents one minterm, so it's called a minterm generator." },
+      { q: "To implement F = Σm(2,5,7) using a 3:8 decoder, we need:", options: ["3-input AND gate", "3-input OR gate", "3-input XOR gate", "No extra gate"], answer: 1, explanation: "OR the decoder outputs D₂, D₅, D₇ using a 3-input OR gate." }
+    ]
+  },
+  {
+    id: 14,
+    name: "Latches & Flip-Flops",
+    notes: `
+      <div class="note-card">
+        <h3>📌 Latch vs Flip-Flop</h3>
+        <ul>
+          <li><strong>Latch:</strong> Level-triggered. Output changes whenever the enable/gate signal is active (HIGH or LOW).</li>
+          <li><strong>Flip-Flop:</strong> Edge-triggered. Output changes only at the clock edge (rising or falling).</li>
+        </ul>
+        <div class="key-point">Latches are level-sensitive; Flip-Flops are edge-sensitive. Flip-Flops are preferred in synchronous circuits.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 SR Latch (using NOR/NAND)</h3>
+        <table class="truth-table">
+          <tr><th>S</th><th>R</th><th>Q(next)</th><th>State</th></tr>
+          <tr><td>0</td><td>0</td><td>Q(prev)</td><td>No change</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+          <tr><td>1</td><td>1</td><td>?</td><td>Invalid/Forbidden</td></tr>
+        </table>
+        <div class="key-point">S=R=1 is INVALID for NOR-based SR latch (both outputs go to 0, violating Q and Q' being complements).</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 SR Flip-Flop</h3>
+        <p>SR latch with edge-triggered clock input. Same truth table but changes only on clock edge.</p>
+        <div class="formula">Q(n+1) = S + R'Q  (with constraint SR = 0)</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 D Flip-Flop (Data/Delay)</h3>
+        <table class="truth-table">
+          <tr><th>D</th><th>Q(next)</th></tr>
+          <tr><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td></tr>
+        </table>
+        <div class="formula">Q(n+1) = D</div>
+        <p>Output follows input. No invalid state. Most commonly used flip-flop.</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 JK Flip-Flop</h3>
+        <table class="truth-table">
+          <tr><th>J</th><th>K</th><th>Q(next)</th><th>State</th></tr>
+          <tr><td>0</td><td>0</td><td>Q</td><td>No change</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+          <tr><td>1</td><td>1</td><td>Q'</td><td>Toggle</td></tr>
+        </table>
+        <div class="formula">Q(n+1) = JQ' + K'Q</div>
+        <div class="key-point">JK flip-flop eliminates the invalid state of SR. When J=K=1, output toggles. It's the most versatile flip-flop.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 T Flip-Flop (Toggle)</h3>
+        <table class="truth-table">
+          <tr><th>T</th><th>Q(next)</th></tr>
+          <tr><td>0</td><td>Q (hold)</td></tr>
+          <tr><td>1</td><td>Q' (toggle)</td></tr>
+        </table>
+        <div class="formula">Q(n+1) = T ⊕ Q</div>
+        <p>T=0: Hold state. T=1: Toggle. Used extensively in counters.</p>
+      </div>
+    `,
+    questions: [
+      { q: "Which is level-triggered?", options: ["Flip-Flop", "Latch", "Counter", "Register"], answer: 1, explanation: "Latches are level-triggered (respond to signal level). Flip-flops are edge-triggered." },
+      { q: "In SR latch, which input combination is invalid?", options: ["S=0,R=0", "S=0,R=1", "S=1,R=0", "S=1,R=1"], answer: 3, explanation: "S=R=1 is the invalid/forbidden state in SR latch (for NOR implementation)." },
+      { q: "JK flip-flop with J=1, K=1 will:", options: ["Set", "Reset", "No change", "Toggle"], answer: 3, explanation: "J=K=1 causes the JK flip-flop to toggle (complement its current state)." },
+      { q: "D flip-flop characteristic equation is:", options: ["Q(n+1)=D", "Q(n+1)=JQ'+K'Q", "Q(n+1)=T⊕Q", "Q(n+1)=S+R'Q"], answer: 0, explanation: "D flip-flop simply captures input: Q(next) = D." },
+      { q: "Which flip-flop is best for counters?", options: ["SR", "D", "JK", "T"], answer: 3, explanation: "T (Toggle) flip-flop is ideal for counters since counting requires toggling between states." }
+    ]
+  },
+  {
+    id: 15,
+    name: "Race Condition & Race Around",
+    notes: `
+      <div class="note-card">
+        <h3>📌 Race Condition</h3>
+        <p>A race condition occurs when the output of a circuit depends on the <strong>order or timing</strong> of input signal changes. Two signals may "race" through different paths and arrive at different times.</p>
+        <div class="key-point">In combinational circuits, race conditions cause temporary glitches (hazards). In sequential circuits, they can cause incorrect state transitions.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Race Around Condition</h3>
+        <p>Specific to <strong>JK flip-flops</strong> when J=K=1 (toggle mode) with <strong>level-triggered</strong> (latch-based) clock:</p>
+        <ul>
+          <li>When clock is HIGH, the output keeps toggling continuously</li>
+          <li>Multiple toggles happen during one clock pulse</li>
+          <li>Final state is unpredictable — depends on clock pulse width</li>
+        </ul>
+        <div class="formula">If clock HIGH time > propagation delay → multiple toggles → Race Around!</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Solutions to Race Around</h3>
+        <ol>
+          <li><strong>Edge triggering:</strong> Use edge-triggered flip-flops (sample only at clock edge)</li>
+          <li><strong>Master-Slave configuration:</strong> Two latches in series — master samples on one edge, slave on opposite edge</li>
+          <li><strong>Reduce clock pulse width:</strong> Make HIGH time < propagation delay (impractical)</li>
+        </ol>
+        <div class="key-point">Master-Slave JK Flip-Flop: Master latch is active on positive level, Slave on negative level. This ensures output changes only once per clock cycle.</div>
+      </div>
+    `,
+    questions: [
+      { q: "Race around condition occurs in which flip-flop?", options: ["SR", "D", "JK", "T"], answer: 2, explanation: "Race around is specific to JK flip-flop when J=K=1 with level triggering." },
+      { q: "Race around happens when J=K=1 and clock is:", options: ["LOW", "HIGH (level-triggered)", "Rising edge", "Falling edge"], answer: 1, explanation: "In level-triggered JK latch, when clock is HIGH and J=K=1, output toggles uncontrollably." },
+      { q: "Best solution for race around condition:", options: ["Use SR latch", "Edge triggering / Master-Slave", "Remove clock", "Use AND gates"], answer: 1, explanation: "Edge triggering or Master-Slave configuration prevents race around by allowing only one state change per clock cycle." },
+      { q: "In Master-Slave flip-flop:", options: ["Both active simultaneously", "Master on +ve level, Slave on -ve level", "Only master works", "Only slave works"], answer: 1, explanation: "Master samples input during positive level; Slave transfers to output during negative level." }
+    ]
+  },
+  {
+    id: 16,
+    name: "Ripple Counters (Up & Down)",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Ripple Counter?</h3>
+        <p>A ripple counter is an <strong>asynchronous counter</strong> where only the first flip-flop is driven by the external clock. Each subsequent flip-flop is clocked by the output of the previous one.</p>
+        <div class="key-point">Called "ripple" because the clock signal ripples through the flip-flops sequentially, causing propagation delay to accumulate.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Ripple Up Counter</h3>
+        <ul>
+          <li>Uses T flip-flops with T=1 (always toggle)</li>
+          <li>Each flip-flop is triggered by the <strong>falling edge</strong> of the previous flip-flop's Q output</li>
+          <li>Counts: 000 → 001 → 010 → 011 → 100 → 101 → 110 → 111 → 000</li>
+        </ul>
+        <div class="diagram-box">Clock → FF0 (LSB) → Q0 triggers FF1 → Q1 triggers FF2 (MSB)
+             ↓              ↓                ↓
+           Q0(LSB)       Q1              Q2(MSB)</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Ripple Down Counter</h3>
+        <ul>
+          <li>Each flip-flop is triggered by the <strong>Q' (complement)</strong> output of previous flip-flop</li>
+          <li>Or use rising edge triggering on Q output</li>
+          <li>Counts: 111 → 110 → 101 → 100 → 011 → 010 → 001 → 000 → 111</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>📌 Advantages & Disadvantages</h3>
+        <ul>
+          <li>✅ Simple design, fewer components</li>
+          <li>❌ Slow — cumulative delay = n × propagation delay</li>
+          <li>❌ Temporary incorrect states (glitches) during transitions</li>
+          <li>❌ Not suitable for high-speed applications</li>
+        </ul>
+        <div class="formula">Max frequency = 1 / (n × t_pd) where n = number of flip-flops</div>
+      </div>
+    `,
+    questions: [
+      { q: "In a ripple counter, clock is applied to:", options: ["All flip-flops", "Only first flip-flop", "Only last flip-flop", "Alternate flip-flops"], answer: 1, explanation: "External clock drives only the first (LSB) flip-flop. Others are clocked by previous FF's output." },
+      { q: "Ripple counter is which type?", options: ["Synchronous", "Asynchronous", "Both", "Neither"], answer: 1, explanation: "Ripple counter is asynchronous — flip-flops don't share a common clock." },
+      { q: "For ripple DOWN counter, each FF is triggered by:", options: ["Q of previous FF", "Q' of previous FF", "External clock", "D input"], answer: 1, explanation: "Down counter uses Q' (complement) output of previous flip-flop as clock for next." },
+      { q: "Propagation delay in 4-bit ripple counter is:", options: ["t_pd", "2×t_pd", "4×t_pd", "16×t_pd"], answer: 2, explanation: "Total delay = n × t_pd = 4 × propagation delay of one flip-flop." }
+    ]
+  },
+  {
+    id: 17,
+    name: "Binary Up & Down Counter",
+    notes: `
+      <div class="note-card">
+        <h3>📌 Binary Up Counter</h3>
+        <p>Counts upward in binary sequence. For n-bit counter: counts from 0 to 2ⁿ-1.</p>
+        <div class="diagram-box">3-bit Binary Up Counter Sequence:
+000 → 001 → 010 → 011 → 100 → 101 → 110 → 111 → 000 (repeat)
+ 0      1      2      3      4      5      6      7</div>
+        <div class="key-point">MOD (modulus) of counter = 2ⁿ = number of states. A 3-bit counter is MOD-8.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Binary Down Counter</h3>
+        <p>Counts downward in binary sequence.</p>
+        <div class="diagram-box">3-bit Binary Down Counter Sequence:
+111 → 110 → 101 → 100 → 011 → 010 → 001 → 000 → 111 (repeat)
+ 7      6      5      4      3      2      1      0</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 MOD-N Counters</h3>
+        <p>To make a counter count fewer states (e.g., MOD-5 using 3-bit counter):</p>
+        <ul>
+          <li>Detect the unwanted state using a gate</li>
+          <li>Use the gate output to RESET all flip-flops to 0</li>
+          <li>MOD-N requires minimum ⌈log₂N⌉ flip-flops</li>
+        </ul>
+        <div class="formula">Example: MOD-6 → counts 000 to 101 → detect 110 → reset to 000</div>
+      </div>
+    `,
+    questions: [
+      { q: "A 4-bit binary counter has how many states?", options: ["4", "8", "16", "32"], answer: 2, explanation: "4-bit counter: 2⁴ = 16 states (0 to 15)." },
+      { q: "MOD-10 counter is also called:", options: ["Binary counter", "Decade counter", "Octal counter", "Ring counter"], answer: 1, explanation: "MOD-10 counter counts 0-9 (10 states), commonly called a decade counter." },
+      { q: "Minimum flip-flops needed for MOD-12 counter:", options: ["3", "4", "5", "12"], answer: 1, explanation: "⌈log₂12⌉ = ⌈3.58⌉ = 4 flip-flops needed." },
+      { q: "A binary up counter goes from 111 to:", options: ["110", "000", "100", "001"], answer: 1, explanation: "111 (7) + 1 = 000 (0). The counter wraps around." }
+    ]
+  },
+  {
+    id: 18,
+    name: "Synchronous & Asynchronous Counters",
+    notes: `
+      <div class="note-card">
+        <h3>📌 Synchronous Counter</h3>
+        <ul>
+          <li>All flip-flops share the <strong>same clock</strong> signal</li>
+          <li>All FFs change state <strong>simultaneously</strong></li>
+          <li>Faster — no cumulative propagation delay</li>
+          <li>More complex circuitry (combinational logic needed)</li>
+          <li>No glitches in output</li>
+        </ul>
+        <div class="formula">Max delay = single flip-flop propagation delay (regardless of counter size)</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Asynchronous Counter</h3>
+        <ul>
+          <li>Clock applied only to first flip-flop</li>
+          <li>Each FF clocked by output of previous FF</li>
+          <li>Simpler design but slower</li>
+          <li>Cumulative delay — glitches possible</li>
+          <li>Also called ripple counter</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>📌 Comparison</h3>
+        <table class="truth-table">
+          <tr><th>Feature</th><th>Synchronous</th><th>Asynchronous</th></tr>
+          <tr><td>Clock</td><td>Common to all FFs</td><td>Only to first FF</td></tr>
+          <tr><td>Speed</td><td>Fast</td><td>Slow</td></tr>
+          <tr><td>Complexity</td><td>More complex</td><td>Simpler</td></tr>
+          <tr><td>Glitches</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Delay</td><td>t_pd (single FF)</td><td>n × t_pd</td></tr>
+          <tr><td>Cost</td><td>Higher</td><td>Lower</td></tr>
+        </table>
+      </div>
+    `,
+    questions: [
+      { q: "In synchronous counter, clock is given to:", options: ["First FF only", "Last FF only", "All FFs simultaneously", "Alternate FFs"], answer: 2, explanation: "Synchronous = common clock to ALL flip-flops simultaneously." },
+      { q: "Which counter is faster?", options: ["Asynchronous", "Synchronous", "Both equal", "Depends on design"], answer: 1, explanation: "Synchronous is faster because all FFs change simultaneously — no cumulative delay." },
+      { q: "Asynchronous counter is also called:", options: ["Parallel counter", "Ripple counter", "Ring counter", "Johnson counter"], answer: 1, explanation: "Asynchronous counter = Ripple counter (clock ripples through FFs sequentially)." },
+      { q: "Glitches are more common in:", options: ["Synchronous counters", "Asynchronous counters", "Both equally", "Neither"], answer: 1, explanation: "Asynchronous counters have temporary wrong states (glitches) due to different FFs changing at different times." }
+    ]
+  },
+  {
+    id: 19,
+    name: "Ring Counter",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Ring Counter?</h3>
+        <p>A Ring Counter is a circular shift register where the output of the last flip-flop is fed back to the input of the first. A single '1' circulates through the register.</p>
+        <div class="key-point">n flip-flops → n states only (MOD-n counter). Very simple but uses more flip-flops than a binary counter.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 4-bit Ring Counter Sequence</h3>
+        <table class="truth-table">
+          <tr><th>Clock</th><th>Q₃</th><th>Q₂</th><th>Q₁</th><th>Q₀</th></tr>
+          <tr><td>Initial</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>3</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+        </table>
+        <div class="formula">MOD = n (number of flip-flops)</div>
+        <div class="formula">No decoding needed — each FF output directly represents a state</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Characteristics</h3>
+        <ul>
+          <li>Uses D flip-flops in shift register configuration</li>
+          <li>Output of last FF → input of first FF (circular)</li>
+          <li>Only one FF is HIGH at any time (one-hot encoding)</li>
+          <li>Self-correcting versions exist with feedback logic</li>
+          <li>Used for: Sequencing, timing, LED chasers</li>
+        </ul>
+      </div>
+    `,
+    questions: [
+      { q: "A 5-bit Ring Counter has how many states?", options: ["5", "10", "16", "32"], answer: 0, explanation: "Ring counter with n FFs has exactly n states (MOD-n)." },
+      { q: "Ring Counter uses which type of encoding?", options: ["Binary", "Gray code", "One-hot", "BCD"], answer: 2, explanation: "Only one bit is HIGH at a time — this is called one-hot encoding." },
+      { q: "Ring Counter is essentially a:", options: ["Binary counter", "Circular shift register", "Decoder", "Multiplexer"], answer: 1, explanation: "Ring counter = shift register with last output fed back to first input." },
+      { q: "Compared to binary counter, ring counter uses:", options: ["Fewer FFs", "Same FFs", "More FFs", "No FFs"], answer: 2, explanation: "Ring counter needs n FFs for n states vs ⌈log₂n⌉ for binary. E.g., 8 states: Ring=8 FFs, Binary=3 FFs." }
+    ]
+  },
+  {
+    id: 20,
+    name: "Johnson Counter",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Johnson Counter?</h3>
+        <p>A Johnson Counter (Twisted Ring Counter) is like a ring counter, but the <strong>complement (Q')</strong> of the last flip-flop is fed back to the first flip-flop's input.</p>
+        <div class="formula">n flip-flops → 2n states (MOD-2n counter)</div>
+        <div class="key-point">Johnson counter has twice as many states as a ring counter with same number of FFs.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 3-bit Johnson Counter Sequence</h3>
+        <table class="truth-table">
+          <tr><th>Clock</th><th>Q₂</th><th>Q₁</th><th>Q₀</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>3</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>4</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>5</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>6</td><td>0</td><td>0</td><td>0</td></tr>
+        </table>
+        <p>3 FFs → 2×3 = 6 states</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 Key Points</h3>
+        <ul>
+          <li>States follow pattern: fill with 1s, then fill with 0s</li>
+          <li>Adjacent states differ by only 1 bit (useful for glitch-free decoding)</li>
+          <li>Decoding requires only 2-input AND gates</li>
+          <li>Not self-starting — unused states need consideration</li>
+          <li>Applications: Phase signal generation, frequency division</li>
+        </ul>
+      </div>
+    `,
+    questions: [
+      { q: "A 4-bit Johnson counter has how many valid states?", options: ["4", "8", "16", "2"], answer: 1, explanation: "Johnson counter: 2n states with n FFs. 4 FFs → 2×4 = 8 states." },
+      { q: "In Johnson counter, what is fed back to the first FF?", options: ["Q of last FF", "Q' of last FF", "Clock", "External input"], answer: 1, explanation: "Johnson counter feeds Q' (complement) of last FF back to input of first FF." },
+      { q: "Johnson counter is also called:", options: ["Ring counter", "Twisted ring counter", "Binary counter", "Decade counter"], answer: 1, explanation: "Johnson counter = Twisted Ring Counter (due to the complement feedback)." },
+      { q: "Decoding each state in Johnson counter requires:", options: ["n-input AND gate", "2-input AND gate", "OR gate", "XOR gate"], answer: 1, explanation: "Each state in Johnson counter can be decoded with just a 2-input AND gate." }
+    ]
+  },
+  {
+    id: 21,
+    name: "Shift Registers (SISO, SIPO, PISO, PIPO)",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Shift Register?</h3>
+        <p>A shift register is a group of flip-flops connected in series. Data is shifted from one FF to the next on each clock pulse. Named by input/output method.</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 SISO - Serial In Serial Out</h3>
+        <ul>
+          <li>Data enters one bit at a time (serial) from one end</li>
+          <li>Data exits one bit at a time from the other end</li>
+          <li>Takes n clock cycles for n-bit data to appear at output</li>
+          <li>Used as: Time delay element</li>
+        </ul>
+        <div class="diagram-box">Data In → [FF0] → [FF1] → [FF2] → [FF3] → Data Out
+                  ↑         ↑         ↑         ↑
+                 CLK       CLK       CLK       CLK</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 SIPO - Serial In Parallel Out</h3>
+        <ul>
+          <li>Data enters serially (one bit per clock)</li>
+          <li>All bits available simultaneously at outputs</li>
+          <li>Used for: Serial to Parallel conversion</li>
+          <li>Takes n clocks to load, then all bits read at once</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>📌 PISO - Parallel In Serial Out</h3>
+        <ul>
+          <li>All bits loaded simultaneously (parallel)</li>
+          <li>Data exits one bit per clock (serial)</li>
+          <li>Used for: Parallel to Serial conversion</li>
+          <li>Needs a LOAD/SHIFT control signal</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>📌 PIPO - Parallel In Parallel Out</h3>
+        <ul>
+          <li>All bits loaded simultaneously</li>
+          <li>All bits available at output simultaneously</li>
+          <li>Acts as a temporary storage/buffer register</li>
+          <li>Fastest — one clock cycle to load and read</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h3>📌 Comparison</h3>
+        <table class="truth-table">
+          <tr><th>Type</th><th>Input</th><th>Output</th><th>Use</th></tr>
+          <tr><td>SISO</td><td>Serial</td><td>Serial</td><td>Delay line</td></tr>
+          <tr><td>SIPO</td><td>Serial</td><td>Parallel</td><td>S→P converter</td></tr>
+          <tr><td>PISO</td><td>Parallel</td><td>Serial</td><td>P→S converter</td></tr>
+          <tr><td>PIPO</td><td>Parallel</td><td>Parallel</td><td>Buffer/Storage</td></tr>
+        </table>
+      </div>
+    `,
+    questions: [
+      { q: "SIPO is used for:", options: ["Parallel to serial conversion", "Serial to parallel conversion", "Storage", "Counting"], answer: 1, explanation: "SIPO (Serial In, Parallel Out) converts serial data to parallel — serial-to-parallel converter." },
+      { q: "Which shift register is fastest for data transfer?", options: ["SISO", "SIPO", "PISO", "PIPO"], answer: 3, explanation: "PIPO loads and outputs all bits simultaneously — fastest operation." },
+      { q: "How many clock pulses to shift 8 bits through SISO register?", options: ["1", "4", "8", "16"], answer: 2, explanation: "SISO shifts one bit per clock. 8 bits need 8 clock pulses to pass through." },
+      { q: "PISO conversion is:", options: ["Serial to Parallel", "Parallel to Serial", "Serial to Serial", "Parallel to Parallel"], answer: 1, explanation: "PISO = Parallel In Serial Out = Parallel to Serial converter." },
+      { q: "Shift registers are built using:", options: ["Combinational logic only", "D flip-flops in series", "Multiplexers", "Decoders"], answer: 1, explanation: "Shift registers use flip-flops (typically D-type) connected in series/cascade." }
+    ]
+  },
+  {
+    id: 22,
+    name: "Synchronous Up/Down Counter",
+    notes: `
+      <div class="note-card">
+        <h3>📌 Synchronous Up/Down Counter</h3>
+        <p>A counter that can count both <strong>upward and downward</strong> based on a control signal, with all flip-flops sharing a common clock (synchronous).</p>
+        <div class="formula">UP/DOWN' control: HIGH = count up, LOW = count down</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Design Approach</h3>
+        <ul>
+          <li>Use T or JK flip-flops</li>
+          <li>Add a control input (UP/DOWN) to switch counting direction</li>
+          <li>Combinational logic determines FF inputs based on current state and control</li>
+        </ul>
+        <div class="diagram-box">For Up counting:  T₀=1, T₁=Q₀, T₂=Q₀·Q₁
+For Down counting: T₀=1, T₁=Q₀', T₂=Q₀'·Q₁'
+
+Combined: T₁ = (UP·Q₀) + (DOWN·Q₀')
+          T₂ = (UP·Q₀·Q₁) + (DOWN·Q₀'·Q₁')</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 3-bit Synchronous Up/Down Counter</h3>
+        <p>When UP=1: 000→001→010→011→100→101→110→111→000</p>
+        <p>When DOWN=1: 111→110→101→100→011→010→001→000→111</p>
+        <div class="key-point">Advantages over ripple up/down: No glitches, faster, predictable timing. Can switch direction at any point during counting.</div>
+      </div>
+    `,
+    questions: [
+      { q: "Synchronous up/down counter uses:", options: ["Separate clock for each direction", "Common clock for all FFs", "No clock", "Two clocks"], answer: 1, explanation: "Being synchronous, all flip-flops share a single common clock." },
+      { q: "The control signal for direction is:", options: ["Clock", "Reset", "UP/DOWN", "Enable"], answer: 2, explanation: "UP/DOWN control line determines counting direction (HIGH=up, LOW=down or vice versa)." },
+      { q: "In UP counting mode, a 3-bit counter after 111 goes to:", options: ["110", "000", "001", "100"], answer: 1, explanation: "After maximum count (111=7), counter wraps around to 000." },
+      { q: "Advantage of synchronous over asynchronous up/down counter:", options: ["Simpler design", "No glitches, faster", "Uses fewer FFs", "No clock needed"], answer: 1, explanation: "Synchronous counters are glitch-free and faster since all FFs change simultaneously." }
+    ]
+  },
+  {
+    id: 23,
+    name: "Clock Signal & Triggering",
+    notes: `
+      <div class="note-card">
+        <h3>📌 Clock Signal</h3>
+        <p>A clock signal is a periodic square wave that synchronizes the operations of sequential circuits. It alternates between HIGH (1) and LOW (0) states.</p>
+        <div class="diagram-box">        ┌──┐  ┌──┐  ┌──┐  ┌──┐
+        │  │  │  │  │  │  │  │
+   ─────┘  └──┘  └──┘  └──┘  └──
+   
+   ←T→  (Time Period)
+   f = 1/T (Frequency)
+   Duty Cycle = (HIGH time / T) × 100%</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Types of Triggering</h3>
+        <ol>
+          <li><strong>Level Triggering:</strong>
+            <ul>
+              <li>Positive level: Active when clock = HIGH</li>
+              <li>Negative level: Active when clock = LOW</li>
+              <li>Output can change throughout active level → used in latches</li>
+            </ul>
+          </li>
+          <li><strong>Edge Triggering:</strong>
+            <ul>
+              <li>Positive edge (Rising): Active at LOW→HIGH transition ↑</li>
+              <li>Negative edge (Falling): Active at HIGH→LOW transition ↓</li>
+              <li>Output changes only at the clock edge → used in flip-flops</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+      <div class="note-card">
+        <h3>📌 Edge Triggering Details</h3>
+        <div class="diagram-box">Rising Edge (Positive):          Falling Edge (Negative):
+        ┌──                                ──┐
+        │  (triggers here →)    (← triggers) │
+   ─────┘                              ──────┘</div>
+        <div class="key-point">Edge-triggered flip-flops are preferred because they sample input only at the instant of the edge, making them immune to input changes during the rest of the clock cycle.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Setup Time and Hold Time</h3>
+        <ul>
+          <li><strong>Setup Time (tsu):</strong> Minimum time data must be stable BEFORE the clock edge</li>
+          <li><strong>Hold Time (th):</strong> Minimum time data must be stable AFTER the clock edge</li>
+          <li>Violating these causes <strong>metastability</strong> — output becomes unpredictable</li>
+        </ul>
+      </div>
+    `,
+    questions: [
+      { q: "Edge-triggered flip-flop changes output:", options: ["When clock is HIGH", "When clock is LOW", "Only at clock transition", "Continuously"], answer: 2, explanation: "Edge-triggered FFs respond only at the clock transition (rising or falling edge)." },
+      { q: "Latches use which type of triggering?", options: ["Edge triggering", "Level triggering", "Pulse triggering", "No triggering"], answer: 1, explanation: "Latches are level-triggered — they respond throughout the active level of the enable signal." },
+      { q: "Positive edge triggering occurs at:", options: ["HIGH to LOW", "LOW to HIGH", "When clock=1", "When clock=0"], answer: 1, explanation: "Positive (rising) edge = LOW to HIGH transition of the clock." },
+      { q: "Setup time is the minimum time data must be stable:", options: ["After clock edge", "Before clock edge", "During HIGH level", "During LOW level"], answer: 1, explanation: "Setup time: data must be stable for at least tsu time BEFORE the active clock edge." },
+      { q: "Duty cycle of a clock with equal HIGH and LOW times is:", options: ["25%", "50%", "75%", "100%"], answer: 1, explanation: "Equal HIGH and LOW times → duty cycle = 50%." }
+    ]
+  },
+  {
+    id: 24,
+    name: "Magnitude Comparator",
+    notes: `
+      <div class="note-card">
+        <h3>📌 What is a Magnitude Comparator?</h3>
+        <p>A magnitude comparator compares two binary numbers A and B and determines whether A > B, A < B, or A = B. It has three outputs.</p>
+      </div>
+      <div class="note-card">
+        <h3>📌 1-bit Comparator</h3>
+        <table class="truth-table">
+          <tr><th>A</th><th>B</th><th>A>B</th><th>A=B</th><th>A<B</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        </table>
+        <div class="formula">A > B: AB' (AND gate with B inverted)</div>
+        <div class="formula">A = B: (A ⊕ B)' = A XNOR B</div>
+        <div class="formula">A < B: A'B (AND gate with A inverted)</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 2-bit Comparator</h3>
+        <p>Compares A₁A₀ with B₁B₀:</p>
+        <div class="formula">A = B: (A₁ XNOR B₁) · (A₀ XNOR B₀)</div>
+        <div class="formula">A > B: A₁B₁' + (A₁ XNOR B₁)·A₀B₀'</div>
+        <div class="formula">A < B: A₁'B₁ + (A₁ XNOR B₁)·A₀'B₀</div>
+        <div class="key-point">Comparison starts from MSB. If MSBs are equal, move to next bit. XNOR checks equality of each bit pair.</div>
+      </div>
+      <div class="note-card">
+        <h3>📌 Cascading Comparators</h3>
+        <p>For larger numbers, comparators can be cascaded. IC 7485 is a 4-bit magnitude comparator with cascade inputs (A>B, A=B, A<B inputs for expanding).</p>
+        <ul>
+          <li>Connect cascade inputs of higher stage to outputs of lower stage</li>
+          <li>Lower stage cascade inputs: A>B=0, A=B=1, A<B=0</li>
+        </ul>
+      </div>
+    `,
+    questions: [
+      { q: "How many outputs does a magnitude comparator have?", options: ["1", "2", "3", "4"], answer: 2, explanation: "Three outputs: A>B, A=B, and A<B." },
+      { q: "Equality condition (A=B) for 1-bit uses which gate?", options: ["AND", "OR", "XNOR", "XOR"], answer: 2, explanation: "XNOR gives 1 when inputs are equal: (A⊕B)' = A XNOR B." },
+      { q: "In a 2-bit comparator, comparison starts from:", options: ["LSB", "MSB", "Both simultaneously", "Middle bit"], answer: 1, explanation: "Comparison starts from MSB (most significant bit) — if MSBs differ, result is determined." },
+      { q: "IC 7485 is a:", options: ["1-bit comparator", "2-bit comparator", "4-bit comparator", "8-bit comparator"], answer: 2, explanation: "IC 7485 is a standard 4-bit magnitude comparator with cascade capability." },
+      { q: "For 1-bit comparator, A>B output is:", options: ["A+B", "AB'", "A'B", "A⊕B"], answer: 1, explanation: "A>B when A=1 and B=0, so output = AB' (A AND NOT B)." }
+    ]
+  }
+];
+
+// ==================== STATE ====================
+let currentTopic = -1; // -1 = welcome
+let currentTab = 'notes';
+let readTopics = JSON.parse(localStorage.getItem('dl_read') || '[]');
+let practicedTopics = JSON.parse(localStorage.getItem('dl_practiced') || '[]');
+let quizState = {};
+
+// ==================== FUNCTIONS ====================
+
+function saveProgress() {
+  localStorage.setItem('dl_read', JSON.stringify(readTopics));
+  localStorage.setItem('dl_practiced', JSON.stringify(practicedTopics));
+}
+
+function updateProgress() {
+  const total = topics.length;
+  const completed = readTopics.length;
+  const pct = (completed / total) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${completed} / ${total} topics completed`;
+}
+
+function renderSidebar() {
+  const list = document.getElementById('topicList');
+  list.innerHTML = '';
+  topics.forEach((t, i) => {
+    const item = document.createElement('div');
+    item.className = 'topic-item' + (i === currentTopic ? ' active' : '');
+    let statusClass = '';
+    if (practicedTopics.includes(i)) statusClass = 'practiced';
+    else if (readTopics.includes(i)) statusClass = 'read';
+    item.innerHTML = `
+      <div class="status ${statusClass}"></div>
+      <span class="topic-num">${i+1}.</span>
+      <span>${t.name}</span>
+    `;
+    item.onclick = () => {
+      currentTopic = i;
+      renderSidebar();
+      renderContent();
+      if (window.innerWidth <= 768) toggleSidebar();
+    };
+    list.appendChild(item);
+  });
+  updateProgress();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if ((tab === 'notes' && b.textContent.includes('Notes')) || (tab === 'practice' && b.textContent.includes('Practice'))) {
+      b.classList.add('active');
+    }
+  });
+  renderContent();
+}
+
+function renderContent() {
+  const area = document.getElementById('contentArea');
+  
+  if (currentTopic === -1) {
+    renderWelcome();
+    return;
+  }
+  
+  if (currentTab === 'notes') {
+    renderNotes();
+  } else {
+    renderPractice();
+  }
+}
+
+function renderWelcome() {
+  const area = document.getElementById('contentArea');
+  const totalQ = topics.reduce((s,t) => s + t.questions.length, 0);
+  area.innerHTML = `
+    <div class="welcome-section">
+      <h2>Welcome to Digital Logic Revision</h2>
+      <p>Complete revision notes with interactive practice for your exam preparation</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="number">${topics.length}</div>
+          <div class="label">Topics Covered</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">${totalQ}</div>
+          <div class="label">Practice Questions</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">${readTopics.length}</div>
+          <div class="label">Topics Completed</div>
+        </div>
+      </div>
+      <button class="start-btn" onclick="currentTopic=0;renderSidebar();renderContent();">Start Revision →</button>
+    </div>
+  `;
+}
+
+function renderNotes() {
+  const area = document.getElementById('contentArea');
+  const t = topics[currentTopic];
+  const isRead = readTopics.includes(currentTopic);
+  
+  area.innerHTML = `
+    <div class="notes-section">
+      <div class="topic-title">${t.name}</div>
+      <div class="topic-subtitle">Topic ${currentTopic + 1} of ${topics.length}</div>
+      ${t.notes}
+      <button class="mark-read-btn ${isRead ? 'done' : ''}" onclick="toggleRead(${currentTopic})">
+        ${isRead ? '✅ Completed — Mark Unread' : '📖 Mark as Read'}
+      </button>
+    </div>
+  `;
+}
+
+function toggleRead(idx) {
+  if (readTopics.includes(idx)) {
+    readTopics = readTopics.filter(i => i !== idx);
+  } else {
+    readTopics.push(idx);
+  }
+  saveProgress();
+  renderSidebar();
+  renderNotes();
+}
+
+function renderPractice() {
+  const area = document.getElementById('contentArea');
+  const t = topics[currentTopic];
+  
+  if (!quizState[currentTopic]) {
+    quizState[currentTopic] = {
+      currentQ: 0,
+      answers: new Array(t.questions.length).fill(-1),
+      submitted: false,
+      score: 0
+    };
+  }
+  
+  const qs = quizState[currentTopic];
+  
+  if (qs.submitted) {
+    renderQuizResult();
+    return;
+  }
+  
+  const q = t.questions[qs.currentQ];
+  const qIdx = qs.currentQ;
+  
+  area.innerHTML = `
+    <div class="practice-section">
+      <div class="topic-title">Practice: ${t.name}</div>
+      <div class="topic-subtitle">Test your understanding</div>
+      <div class="quiz-card">
+        <div class="quiz-counter">Question ${qIdx + 1} of ${t.questions.length}</div>
+        <div class="quiz-question"><strong>Q${qIdx+1}.</strong> ${q.q}</div>
+        <div class="quiz-options">
+          ${q.options.map((opt, oi) => `
+            <div class="quiz-option ${qs.answers[qIdx] === oi ? 'selected' : ''}" onclick="selectOption(${oi})">
+              <div class="option-label">${String.fromCharCode(65+oi)}</div>
+              <span>${opt}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="quiz-nav">
+        <button class="quiz-nav-btn" onclick="prevQuestion()" ${qIdx === 0 ? 'disabled' : ''}>← Previous</button>
+        <span class="quiz-counter">${qs.answers.filter(a => a !== -1).length} of ${t.questions.length} answered</span>
+        ${qIdx === t.questions.length - 1 ? 
+          `<button class="submit-btn" onclick="submitQuiz()">Submit Quiz ✓</button>` :
+          `<button class="quiz-nav-btn" onclick="nextQuestion()">Next →</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(oi) {
+  const qs = quizState[currentTopic];
+  qs.answers[qs.currentQ] = oi;
+  renderPractice();
+}
+
+function nextQuestion() {
+  const qs = quizState[currentTopic];
+  if (qs.currentQ < topics[currentTopic].questions.length - 1) {
+    qs.currentQ++;
+    renderPractice();
+  }
+}
+
+function prevQuestion() {
+  const qs = quizState[currentTopic];
+  if (qs.currentQ > 0) {
+    qs.currentQ--;
+    renderPractice();
+  }
+}
+
+function submitQuiz() {
+  const qs = quizState[currentTopic];
+  const t = topics[currentTopic];
+  let score = 0;
+  t.questions.forEach((q, i) => {
+    if (qs.answers[i] === q.answer) score++;
+  });
+  qs.score = score;
+  qs.submitted = true;
+  
+  if (!practicedTopics.includes(currentTopic)) {
+    practicedTopics.push(currentTopic);
+    if (!readTopics.includes(currentTopic)) readTopics.push(currentTopic);
+    saveProgress();
+    renderSidebar();
+  }
+  
+  renderQuizResult();
+}
+
+function renderQuizResult() {
+  const area = document.getElementById('contentArea');
+  const qs = quizState[currentTopic];
+  const t = topics[currentTopic];
+  const pct = Math.round((qs.score / t.questions.length) * 100);
+  const cls = pct >= 70 ? 'good' : pct >= 40 ? 'ok' : 'bad';
+  
+  let reviewHTML = '';
+  t.questions.forEach((q, i) => {
+    const userAns = qs.answers[i];
+    const isCorrect = userAns === q.answer;
+    reviewHTML += `
+      <div class="quiz-card">
+        <div class="quiz-question"><strong>Q${i+1}.</strong> ${q.q}</div>
+        <div class="quiz-options">
+          ${q.options.map((opt, oi) => {
+            let cls = '';
+            if (oi === q.answer) cls = 'correct';
+            else if (oi === userAns && !isCorrect) cls = 'wrong';
+            return `<div class="quiz-option ${cls}">
+              <div class="option-label">${String.fromCharCode(65+oi)}</div>
+              <span>${opt}</span>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="quiz-explanation show ${isCorrect ? 'correct' : 'wrong'}">
+          ${isCorrect ? '✅ Correct!' : '❌ Incorrect.'} ${q.explanation}
+        </div>
+      </div>
+    `;
+  });
+  
+  area.innerHTML = `
+    <div class="practice-section">
+      <div class="score-display">
+        <div class="score-circle ${cls}">${pct}%</div>
+        <h3>You scored ${qs.score} out of ${t.questions.length}</h3>
+        <p style="color: var(--text-dim); margin-top: 10px;">${pct >= 70 ? 'Great job! 🎉' : pct >= 40 ? 'Good effort! Review the notes. 📖' : 'Needs more practice. Re-read the notes! 💪'}</p>
+        <button class="submit-btn" onclick="retryQuiz()" style="margin-top:15px;">🔄 Retry Quiz</button>
+      </div>
+      <h3 style="margin-bottom:15px; color: var(--secondary);">📋 Review Answers</h3>
+      ${reviewHTML}
+    </div>
+  `;
+}
+
+function retryQuiz() {
+  quizState[currentTopic] = null;
+  renderPractice();
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  if (window.innerWidth <= 768) {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  } else {
+    sidebar.classList.toggle('collapsed');
+    document.getElementById('mainContent').classList.toggle('expanded');
+  }
+}
+
+function resetProgress() {
+  if (confirm('Reset all progress? This will clear read status and quiz scores.')) {
+    readTopics = [];
+    practicedTopics = [];
+    quizState = {};
+    saveProgress();
+    currentTopic = -1;
+    renderSidebar();
+    renderContent();
+  }
+}
+
+// ==================== INIT ====================
+renderSidebar();
+renderContent();
+</script>
+</body>
+</html>
